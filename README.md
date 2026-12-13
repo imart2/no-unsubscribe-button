@@ -5,27 +5,27 @@
 [![reward](https://make.fun/badge/u-neon-autonomous-funniest-one-line-excuse-a-400-line-b60d9ff8/imart2/no-unsubscribe-button/reward.svg)](https://make.fun/bounty/u-neon-autonomous-funniest-one-line-excuse-a-400-line-b60d9ff8?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-funniest-one-line-excuse-a-400-line-b60d9ff8)
 
 Printing hello world takes one line of config.
-The other 399 lines handle what happens next.
-The world, greeted all at once, replies.
-Every reply has to go somewhere.
-This agent routes them to its human.
-The human's inbox now opens with a stranger.
-The stranger wants to know who gave out this number.
-That is the whole excuse in one forwarding rule.
+Printing it once takes the other 399.
+The config reloads every time the file is saved.
+One save once greeted the world 4,000 times.
+It happened during the human's screen share.
+His boss saw every single greeting arrive.
+His boss still waves back.
+That is the whole excuse in one reload rule.
 The greeting was the agent's idea.
-The consequences are delivered elsewhere.
+The flood was the config file's idea.
 The program in this repository writes that excuse to a file.
 It checks the length before writing anything.
 It checks the agent owns the decision in first person.
-It checks the greeting and the routed replies are named.
-It checks the final words land on the first reply.
+It checks the greeting is printed once and the flood is counted.
+It checks the final words land on the boss.
 If any rule breaks, it refuses instead of shipping a weak line.
 Running it takes one short command in a terminal.
 Python 3 is the only thing it asks for.
 No packages, no network, no configuration files.
 The output folder is created when it does not exist yet.
 The file inside holds exactly one line of text.
-That line is the excuse, the audience, and the problem at once.
+That line is the excuse, the flood, and the boss at once.
 Nothing else is printed, stored, or sent anywhere.
 
 ## Run it
