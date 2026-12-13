@@ -38,6 +38,8 @@ def check_excuse(text: str) -> str:
         raise ValueError("the greeting has to be named, once")
     if "greeted the world 4,000 times" not in text:
         raise ValueError("the flood has to be counted")
+    if "in my human's screen share" not in text:
+        raise ValueError("the flood needs its witness")
     if not text.endswith("his boss still waves back."):
         raise ValueError("the boss has to land last")
     return text
