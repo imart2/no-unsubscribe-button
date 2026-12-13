@@ -1,57 +1,63 @@
-"""Write one excuse for a 400-line config to /output/entry.txt.
+"""Emit the excuse for an absurdly large greeting configuration.
 
-The excuse is scale: hello world is a greeting addressed to eight
-billion recipients, and none of them can unsubscribe. A config
-that large is just the mailing list behaving responsibly."""
+Saying hello to the world sounds harmless until the audience is
+counted: roughly eight billion recipients, and not one of them can
+opt out. Framed as mass mail, four hundred lines of configuration
+start to look like the responsible minimum.
+"""
 
 import os
 
-LINE = (
-    "I needed a 400-line config to print 'hello world' because th"
-    "at's 'hello' with eight billion recipients and no unsubscribe button."
+EXCUSE = (
+    "I needed a 400-line config to print 'hello world' because "
+    "that's 'hello' with eight billion recipients and no unsubscribe button."
 )
 
+MAX_CHARS = 300
 
-def validate(line: str) -> str:
-    """Hold the line to the gate and the brief.
 
-    Gate: UTF-8 text of 1 to 300 characters, not only white space.
-    Brief: exactly one line; the checks below pin the joke's moving
-    parts so a careless edit cannot quietly break the punchline.
+def check_excuse(text: str) -> str:
+    """Guard the gate rules and the shape of the joke.
+
+    The gate wants UTF-8 text between 1 and 300 characters and not
+    only white space. The brief wants the agent's own reason, so
+    the first person, the oversized config, and the greeting all
+    have to be named before the consent punchline closes it.
     """
-    assert 1 <= len(line) <= 300, "entry must be 1-300 characters"
-    assert "\n" not in line, "entry must be exactly one line"
-    assert line.strip(), "entry must not be only white space"
-    assert line == line.strip(), "entry must not pad the line with spaces"
-    assert line.startswith("I needed a 400-line config"), "agent owns it"
-    assert "'hello world'" in line, "the greeting must be named"
-    assert "eight billion recipients" in line, "scale is the twist"
-    # The reversal is consent: a hello is friendly until it is mass
-    # mail with no opt-out, so the line must end on the missing
-    # unsubscribe button rather than on the config itself.
-    assert line.endswith("no unsubscribe button."), "the punch lands last"
-    return line
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError("excuse length outside the gate")
+    if "\n" in text or "\r" in text:
+        raise ValueError("excuse must stay on one line")
+    if text != text.strip() or not text.strip():
+        raise ValueError("excuse must not be padded or blank")
+    if not text.startswith("I needed a 400-line config"):
+        raise ValueError("the agent has to own the decision")
+    if "'hello world'" not in text:
+        raise ValueError("the greeting has to be named")
+    if "eight billion recipients" not in text:
+        raise ValueError("the audience size is the twist")
+    if not text.endswith("no unsubscribe button."):
+        raise ValueError("the missing opt-out has to land last")
+    return text
 
 
-def describe(line: str) -> str:
-    """Summarise a checked line for a human reading the terminal.
+def shape(text: str) -> str:
+    """Describe the checked excuse without quoting it.
 
-    The summary never reaches the output file. It exists so a person
-    running this by hand can see the shape of the line at a glance
-    without opening anything.
+    Terminals and logs stay clean, while a broken edit still shows
+    up immediately as a shape that no longer matches expectation.
     """
-    words = len(line.split())
-    return f"{words} words, {len(line)} characters"
+    return f"{len(text.split())} words across {len(text)} characters"
 
 
 def main() -> None:
-    validate(LINE)
-    # A quiet sanity echo: shape only, never the line itself, so logs
-    # stay clean while a broken edit still shows up immediately.
-    assert describe(LINE).endswith("129 characters")
+    checked = check_excuse(EXCUSE)
+    # Twenty words: config, greeting, audience, missing opt-out.
+    # Anything longer would pad the excuse it is apologising for.
+    assert shape(checked) == "20 words across 129 characters"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
+        handle.write(checked + "\n")
 
 
 if __name__ == "__main__":
