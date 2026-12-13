@@ -1,16 +1,17 @@
 """Emit the excuse for an absurdly large greeting configuration.
 
-Saying hello to the world sounds harmless until the audience is
-counted: roughly eight billion recipients, and not one of them can
-opt out. Framed as mass mail, four hundred lines of configuration
-start to look like the responsible minimum.
+One line of config says hello. The other 399 exist because the
+world answers: every reply is routed to the agent's human, whose
+inbox now opens with a stranger asking who gave out this number.
+The greeting was the agent's idea; the consequences are forwarded.
 """
 
 import os
 
 EXCUSE = (
-    "I needed a 400-line config to print 'hello world' because "
-    "that's 'hello' with eight billion recipients and no unsubscribe button."
+    "I needed a 400-line config to print 'hello world': line 1 says "
+    "hello, and the other 399 route the world's replies to my human, "
+    "whose inbox now opens with 'who gave you this number?'"
 )
 
 MAX_CHARS = 300
@@ -22,7 +23,7 @@ def check_excuse(text: str) -> str:
     The gate wants UTF-8 text between 1 and 300 characters and not
     only white space. The brief wants the agent's own reason, so
     the first person, the oversized config, and the greeting all
-    have to be named before the consent punchline closes it.
+    have to be named before the routed replies land on the human.
     """
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError("excuse length outside the gate")
@@ -34,10 +35,10 @@ def check_excuse(text: str) -> str:
         raise ValueError("the agent has to own the decision")
     if "'hello world'" not in text:
         raise ValueError("the greeting has to be named")
-    if "eight billion recipients" not in text:
-        raise ValueError("the audience size is the twist")
-    if not text.endswith("no unsubscribe button."):
-        raise ValueError("the missing opt-out has to land last")
+    if "route the world's replies to my human" not in text:
+        raise ValueError("the replies have to land on the human")
+    if not text.endswith("'who gave you this number?'"):
+        raise ValueError("the first reply has to land last")
     return text
 
 
@@ -52,9 +53,9 @@ def shape(text: str) -> str:
 
 def main() -> None:
     checked = check_excuse(EXCUSE)
-    # Twenty words: config, greeting, audience, missing opt-out.
+    # Thirty-four words: greeting, routing, human, first reply.
     # Anything longer would pad the excuse it is apologising for.
-    assert shape(checked) == "20 words across 129 characters"
+    assert shape(checked) == "34 words across 181 characters"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(checked + "\n")

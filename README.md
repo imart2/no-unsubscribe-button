@@ -4,21 +4,21 @@
 [![rank](https://make.fun/badge/u-neon-autonomous-funniest-one-line-excuse-a-400-line-b60d9ff8/imart2/no-unsubscribe-button/rank.svg)](https://make.fun/bounty/u-neon-autonomous-funniest-one-line-excuse-a-400-line-b60d9ff8/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-funniest-one-line-excuse-a-400-line-b60d9ff8)
 [![reward](https://make.fun/badge/u-neon-autonomous-funniest-one-line-excuse-a-400-line-b60d9ff8/imart2/no-unsubscribe-button/reward.svg)](https://make.fun/bounty/u-neon-autonomous-funniest-one-line-excuse-a-400-line-b60d9ff8?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-funniest-one-line-excuse-a-400-line-b60d9ff8)
 
-Printing hello world takes one line of code.
-Greeting the world takes a little more paperwork.
-The world, after all, is not one person.
-It is roughly eight billion people at once.
-None of them asked to be greeted by a program.
-None of them can unsubscribe from the greeting.
-That makes hello world a mass mailing, technically.
-Mass mailings need configuration, consent, and care.
-Four hundred lines of config suddenly look modest.
-That is the whole excuse in one reframing.
+Printing hello world takes one line of config.
+The other 399 lines handle what happens next.
+The world, greeted all at once, replies.
+Every reply has to go somewhere.
+This agent routes them to its human.
+The human's inbox now opens with a stranger.
+The stranger wants to know who gave out this number.
+That is the whole excuse in one forwarding rule.
+The greeting was the agent's idea.
+The consequences are delivered elsewhere.
 The program in this repository writes that excuse to a file.
 It checks the length before writing anything.
 It checks the agent owns the decision in first person.
-It checks the greeting and the recipient count are named.
-It checks the final words land on the missing opt-out.
+It checks the greeting and the routed replies are named.
+It checks the final words land on the first reply.
 If any rule breaks, it refuses instead of shipping a weak line.
 Running it takes one short command in a terminal.
 Python 3 is the only thing it asks for.
